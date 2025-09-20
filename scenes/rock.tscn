@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfgax6fnhfnsy"]
+
+[ext_resource type="Texture2D" uid="uid://bx1hb65fjfrkc" path="res://assets/basic_grass_biom_things.png" id="1_1di36"]
+[ext_resource type="Script" uid="uid://bsifrjwbjslsu" path="res://scripts/rock.gd" id="1_mek2u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mek2u"]
+atlas = ExtResource("1_1di36")
+region = Rect2(80, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ik6fu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mek2u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_872ht"]
+radius = 9.055386
+
+[node name="Rock" type="Area2D"]
+script = ExtResource("1_mek2u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ik6fu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_872ht")

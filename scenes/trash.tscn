@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://dm2taj7wd0f5p"]
+
+[ext_resource type="Texture2D" uid="uid://oq5yhvqxfki3" path="res://assets/garbage_bag.png" id="1_3xixx"]
+[ext_resource type="Script" uid="uid://dtjt2u51f1s3v" path="res://scripts/trash.gd" id="1_exrr5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exrr5"]
+atlas = ExtResource("1_3xixx")
+region = Rect2(0, 0, 19, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2cq4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exrr5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6jqc"]
+
+[node name="Trash" type="Area2D"]
+script = ExtResource("1_exrr5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2cq4d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_w6jqc")
